@@ -1,40 +1,33 @@
 # CLAUDE.md
 
-Personal Agent Skills marketplace. Version: **0.3.0**.
+Personal Agent Skills marketplace. Version: **0.4.0**.
 
 ## Architecture
 
 | Path | Purpose |
 |------|---------|
-| `skills/` | Local skill directories owned by this repo |
-| `skills-catalog.json` | Remote skill sources (repo + branch), fetched at install time |
-| `.claude-plugin/marketplace.json` | Plugin marketplace for **local skills only** |
-| `scripts/list-skills.mjs` | List local + remote skills (live GitHub fetch) |
-| `scripts/install-skills.mjs` | Install selected skills from upstream via `npx skills add` |
+| `skills/` | All installable skills (local + bundled baoyu-*) |
+| `skills-catalog.json` | Defines owned skills and upstream sync sources |
+| `.claude-plugin/marketplace.json` | Plugin registry for `npx skills add` |
+| `scripts/sync-bundled-skills.mjs` | Pull upstream skills into `skills/` |
+| `scripts/sync-marketplace.mjs` | Regenerate marketplace.json from `skills/` |
 
-Third-party skills (e.g. baoyu-skills) are **not vendored**. Install them from their upstream repo on demand.
+Install for end users:
+
+```bash
+npx skills add chenxiaochun/cxc-skills
+```
 
 ## Adding a Local Skill
 
 1. Copy `docs/skill-template` → `skills/<name>`
-2. Edit `SKILL.md` frontmatter and body
-3. Register `./skills/<name>` in `.claude-plugin/marketplace.json`
-4. Run `npm run validate`
+2. Add name to `skills-catalog.json` → `sources[cxc].skills`
+3. Run `npm run sync:marketplace && npm run validate`
 
-## Installing Skills
-
-```bash
-npm run skills:list
-npm run skills:install -- baoyu-image-gen
-npm run skills:install -- merge-to-test
-```
-
-See [docs/install-skills.md](docs/install-skills.md).
-
-## Validation
+## Syncing Baoyu Skills
 
 ```bash
-npm run validate
+npm run sync:skills
 ```
 
-Validates local `skills/*` and marketplace registration only.
+Copies from `JimLiu/baoyu-skills` into `skills/baoyu-*`.

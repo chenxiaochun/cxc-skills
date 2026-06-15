@@ -2,13 +2,10 @@
   "name": "cxc-skills",
   "private": true,
   "type": "module",
-  "bin": {
-    "cxc-skills": "./bin/cxc-skills.mjs"
-  },
   "scripts": {
     "validate": "node ./scripts/validate-skills.mjs",
-    "skills:list": "node ./scripts/list-skills.mjs",
-    "skills:install": "node ./scripts/install-skills.mjs",
+    "sync:skills": "node ./scripts/sync-bundled-skills.mjs && node ./scripts/sync-marketplace.mjs",
+    "sync:marketplace": "node ./scripts/sync-marketplace.mjs",
     "hooks:install": "node ./scripts/install-git-hooks.mjs"
   }
 }

@@ -17,7 +17,7 @@ export async function listAllSkills() {
 
   for (const source of catalog.sources) {
     const skills = source.local
-      ? await listLocalSkills()
+      ? await listOwnedSkills(source)
       : await listRemoteSkills(source);
 
     groups.push({
@@ -44,16 +44,12 @@ export async function findSkill(skillName) {
   return matches;
 }
 
-async function listLocalSkills() {
-  const entries = await readDirSafe(LOCAL_SKILLS_DIR);
+async function listOwnedSkills(source) {
+  const names = Array.isArray(source.skills) ? source.skills : [];
   const skills = [];
 
-  for (const entry of entries) {
-    if (!entry.isDirectory() || entry.name.startsWith("_")) {
-      continue;
-    }
-
-    const skillPath = path.join(LOCAL_SKILLS_DIR, entry.name, "SKILL.md");
+  for (const skillName of names) {
+    const skillPath = path.join(LOCAL_SKILLS_DIR, skillName, "SKILL.md");
     let content;
     try {
       content = await fs.readFile(skillPath, "utf8");
@@ -61,14 +57,13 @@ async function listLocalSkills() {
       continue;
     }
 
-    const frontmatter = parseFrontmatter(content);
     skills.push({
-      name: entry.name,
-      description: parseDescription(content) || frontmatter?.description || "",
+      name: skillName,
+      description: parseDescription(content) || parseFrontmatter(content)?.description || "",
     });
   }
 
-  return skills.sort((a, b) => a.name.localeCompare(b.name));
+  return skills;
 }
 
 async function listRemoteSkills(source) {

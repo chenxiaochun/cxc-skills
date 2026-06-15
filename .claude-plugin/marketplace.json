@@ -5,7 +5,7 @@
   },
   "metadata": {
     "description": "Personal Agent Skills collection",
-    "version": "0.3.0"
+    "version": "0.4.0"
   },
   "plugins": [
     {
@@ -14,6 +14,27 @@
       "source": "./",
       "strict": false,
       "skills": [
+        "./skills/baoyu-article-illustrator",
+        "./skills/baoyu-comic",
+        "./skills/baoyu-compress-image",
+        "./skills/baoyu-cover-image",
+        "./skills/baoyu-danger-gemini-web",
+        "./skills/baoyu-danger-x-to-markdown",
+        "./skills/baoyu-diagram",
+        "./skills/baoyu-electron-extract",
+        "./skills/baoyu-format-markdown",
+        "./skills/baoyu-image-gen",
+        "./skills/baoyu-infographic",
+        "./skills/baoyu-markdown-to-html",
+        "./skills/baoyu-post-to-wechat",
+        "./skills/baoyu-post-to-weibo",
+        "./skills/baoyu-post-to-x",
+        "./skills/baoyu-slide-deck",
+        "./skills/baoyu-translate",
+        "./skills/baoyu-url-to-markdown",
+        "./skills/baoyu-wechat-summary",
+        "./skills/baoyu-xhs-images",
+        "./skills/baoyu-youtube-transcript",
         "./skills/merge-to-test"
       ]
     }
