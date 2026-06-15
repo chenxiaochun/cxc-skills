@@ -1,29 +1,35 @@
 # CLAUDE.md
 
-Personal Agent Skills marketplace. Version: **0.1.0**.
+Personal Agent Skills marketplace. Version: **0.3.0**.
 
 ## Architecture
 
 | Path | Purpose |
 |------|---------|
-| `skills/` | Individual skill directories |
-| `.claude-plugin/marketplace.json` | Plugin marketplace metadata and skill registration |
-| `docs/creating-skills.md` | Authoring guide for new skills |
-| `scripts/validate-skills.mjs` | Validates SKILL.md frontmatter and marketplace registration |
+| `skills/` | Local skill directories owned by this repo |
+| `skills-catalog.json` | Remote skill sources (repo + branch), fetched at install time |
+| `.claude-plugin/marketplace.json` | Plugin marketplace for **local skills only** |
+| `scripts/list-skills.mjs` | List local + remote skills (live GitHub fetch) |
+| `scripts/install-skills.mjs` | Install selected skills from upstream via `npx skills add` |
 
-Each skill is self-contained: `SKILL.md` plus optional `scripts/`, `references/`, `prompts/`.
+Third-party skills (e.g. baoyu-skills) are **not vendored**. Install them from their upstream repo on demand.
 
-## Adding a Skill
+## Adding a Local Skill
 
 1. Copy `skills/_template` → `skills/<name>`
 2. Edit `SKILL.md` frontmatter and body
 3. Register `./skills/<name>` in `.claude-plugin/marketplace.json`
 4. Run `npm run validate`
 
-## Skill Self-Containment
+## Installing Skills
 
-- Never link from `SKILL.md` to files outside the skill directory
-- Shared repo docs (`docs/`, `CLAUDE.md`) are for authors only, not for runtime skill loading
+```bash
+npm run skills:list
+npm run skills:install -- baoyu-image-gen
+npm run skills:install -- merge-to-test
+```
+
+See [docs/install-skills.md](docs/install-skills.md).
 
 ## Validation
 
@@ -31,15 +37,4 @@ Each skill is self-contained: `SKILL.md` plus optional `scripts/`, `references/`
 npm run validate
 ```
 
-Checks:
-- Each `skills/<name>` directory has valid `SKILL.md` frontmatter
-- `name` matches directory name
-- Marketplace entries point to existing skills
-
-## Release Checklist
-
-When publishing a new version:
-
-1. Bump `metadata.version` in `.claude-plugin/marketplace.json`
-2. Update `README.md` / `README.zh.md` skill list
-3. Run `npm run validate`
+Validates local `skills/*` and marketplace registration only.

@@ -4,85 +4,43 @@ English | [中文](./README.zh.md)
 
 Personal Agent Skills collection for Claude Code, Cursor, Codex, and other AI agents.
 
+Local skills live in this repo. Third-party skills (e.g. baoyu-skills) are **fetched from upstream at install time** — no copy, no submodule.
+
 ## Prerequisites
 
-- Node.js 18+ (for validation scripts)
-- An AI agent that supports Skills / plugin marketplaces
+- Node.js 18+
+- Network access (for live remote skill listing)
 
-## Installation
-
-> **Tip**: Install only the skills you actually need. Loading every skill adds context overhead on every agent run.
-
-### Quick Install
+## List Available Skills
 
 ```bash
-npx skills add <your-github-username>/cxc-skills
+git clone git@github.com:chenxiaochun/cxc-skills.git
+cd cxc-skills
+npm run skills:list
 ```
 
-Replace `<your-github-username>` with your GitHub username after pushing this repo.
+Shows local skills plus baoyu-skills fetched live from GitHub.
 
-### Register as Plugin Marketplace (Claude Code)
+## Install
 
 ```bash
-/plugin marketplace add <your-github-username>/cxc-skills
-/plugin install cxc-skills@cxc-skills
+# Interactive
+npm run skills:install
+
+# Install from this repo
+npm run skills:install -- merge-to-test
+
+# Install from baoyu-skills upstream
+npm run skills:install -- baoyu-image-gen
 ```
 
-### Install to Cursor
+See [docs/install-skills.md](./docs/install-skills.md).
 
-Copy or symlink individual skill directories into `~/.cursor/skills/`:
-
-```bash
-ln -s "$(pwd)/skills/my-skill" ~/.cursor/skills/my-skill
-```
-
-Or install the whole repo and let Cursor discover skills from the configured skills path.
-
-## Available Skills
+## Local Skills
 
 | Skill | Description |
 |-------|-------------|
-| **merge-to-test** | 当前分支合并到 test 并 push，然后切回 |
-
-## Development
-
-### Create a New Skill
-
-```bash
-cp -R skills/_template skills/my-skill
-# Edit skills/my-skill/SKILL.md
-# Register in .claude-plugin/marketplace.json
-npm run validate
-```
-
-See [docs/creating-skills.md](./docs/creating-skills.md) for the full authoring guide.
-
-### Validate
-
-```bash
-npm run validate
-```
-
-### Git Hooks (optional)
-
-```bash
-npm run hooks:install
-```
-
-Enables a pre-push hook that runs skill validation automatically.
-
-## Repository Structure
-
-```
-cxc-skills/
-├── .claude-plugin/marketplace.json   # Plugin marketplace config
-├── skills/                           # Skill directories
-│   └── _template/                    # Copy this to create new skills
-├── docs/creating-skills.md           # Authoring guide
-├── scripts/validate-skills.mjs       # Validation script
-├── CLAUDE.md                         # Repo guidance for agents
-└── README.md
-```
+| **merge-to-test** | Merge current branch to test, push, switch back |
 
 ## License
 

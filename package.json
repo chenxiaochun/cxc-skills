@@ -4,6 +4,8 @@
   "type": "module",
   "scripts": {
     "validate": "node ./scripts/validate-skills.mjs",
+    "skills:list": "node ./scripts/list-skills.mjs",
+    "skills:install": "node ./scripts/install-skills.mjs",
     "hooks:install": "node ./scripts/install-git-hooks.mjs"
   }
 }

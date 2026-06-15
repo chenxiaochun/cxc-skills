@@ -1,0 +1,18 @@
+{
+  "sources": [
+    {
+      "id": "cxc",
+      "label": "自有 Skills",
+      "repo": "chenxiaochun/cxc-skills",
+      "branch": "master",
+      "local": true
+    },
+    {
+      "id": "baoyu",
+      "label": "宝玉 Skills",
+      "repo": "JimLiu/baoyu-skills",
+      "branch": "main",
+      "skillsPath": "skills"
+    }
+  ]
+}

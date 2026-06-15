@@ -54,8 +54,8 @@ async function main() {
       errors.push(`${skillName}: description exceeds 1024 characters`);
     }
 
-    if (registered.has(skillName) && !registered.delete(skillName)) {
-      // no-op; keep Set in sync
+    if (registered.has(skillName)) {
+      registered.delete(skillName);
     }
   }
 
