@@ -144,8 +144,8 @@ options:
 
 | Choice | Path | Scope |
 |--------|------|-------|
-| Project | `.baoyu-skills/baoyu-post-to-wechat/EXTEND.md` | Current project |
-| User | `~/.baoyu-skills/baoyu-post-to-wechat/EXTEND.md` | All projects |
+| Project | `.baoyu-../baoyu-post-to-wechat/EXTEND.md` | Current project |
+| User | `~/.baoyu-../baoyu-post-to-wechat/EXTEND.md` | All projects |
 
 ## After Setup
 

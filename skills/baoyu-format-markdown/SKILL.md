@@ -43,9 +43,9 @@ Check EXTEND.md in priority order — the first one found wins:
 
 | Priority | Path | Scope |
 |----------|------|-------|
-| 1 | `.baoyu-skills/baoyu-format-markdown/EXTEND.md` | Project |
-| 2 | `${XDG_CONFIG_HOME:-$HOME/.config}/baoyu-skills/baoyu-format-markdown/EXTEND.md` | XDG |
-| 3 | `$HOME/.baoyu-skills/baoyu-format-markdown/EXTEND.md` | User home |
+| 1 | `.baoyu-../baoyu-format-markdown/EXTEND.md` | Project |
+| 2 | `${XDG_CONFIG_HOME:-$HOME/.config}/baoyu-../baoyu-format-markdown/EXTEND.md` | XDG |
+| 3 | `$HOME/.baoyu-../baoyu-format-markdown/EXTEND.md` | User home |
 
 If none found, use defaults — no first-time setup required for this skill.
 

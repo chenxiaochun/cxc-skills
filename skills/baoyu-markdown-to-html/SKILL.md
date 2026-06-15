@@ -39,9 +39,9 @@ Check EXTEND.md in priority order — the first one found wins:
 
 | Priority | Path | Scope |
 |----------|------|-------|
-| 1 | `.baoyu-skills/baoyu-markdown-to-html/EXTEND.md` | Project |
-| 2 | `${XDG_CONFIG_HOME:-$HOME/.config}/baoyu-skills/baoyu-markdown-to-html/EXTEND.md` | XDG |
-| 3 | `$HOME/.baoyu-skills/baoyu-markdown-to-html/EXTEND.md` | User home |
+| 1 | `.baoyu-../baoyu-markdown-to-html/EXTEND.md` | Project |
+| 2 | `${XDG_CONFIG_HOME:-$HOME/.config}/baoyu-../baoyu-markdown-to-html/EXTEND.md` | XDG |
+| 3 | `$HOME/.baoyu-../baoyu-markdown-to-html/EXTEND.md` | User home |
 
 If none found, use defaults.
 
@@ -80,7 +80,7 @@ Use `AskUserQuestion` to ask whether to format first. Formatting can fix:
 
 **Cross-skill EXTEND.md check** (only if this skill's EXTEND.md has no `default_theme`):
 
-Read `$HOME/.baoyu-skills/baoyu-post-to-wechat/EXTEND.md` if it exists and look for a `default_theme:` line. Use the value if present; otherwise fall through.
+Read `$HOME/.baoyu-../baoyu-post-to-wechat/EXTEND.md` if it exists and look for a `default_theme:` line. Use the value if present; otherwise fall through.
 
 **If theme is resolved from EXTEND.md**: Use it directly, do NOT ask the user.
 

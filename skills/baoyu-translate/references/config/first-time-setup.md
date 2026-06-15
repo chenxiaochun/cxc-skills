@@ -136,8 +136,8 @@ options:
 
 | Choice | Path | Scope |
 |--------|------|-------|
-| User | `$HOME/.baoyu-skills/baoyu-translate/EXTEND.md` | All projects |
-| Project | `.baoyu-skills/baoyu-translate/EXTEND.md` | Current project |
+| User | `$HOME/.baoyu-../baoyu-translate/EXTEND.md` | All projects |
+| Project | `.baoyu-../baoyu-translate/EXTEND.md` | Current project |
 
 ## After Setup
 

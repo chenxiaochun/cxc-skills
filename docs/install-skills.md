@@ -1,36 +1,36 @@
 # 安装 Skills
 
-一条命令安装本仓库内的全部 skill（自有 + 宝玉）：
+用户只需一条命令，自有 skill、宝玉 skill 与 UI/UX skill 统一列出、统一安装：
 
 ```bash
 npx skills add chenxiaochun/cxc-skills
 ```
 
-交互式勾选，或跳过确认：
+全部安装（跳过交互）：
 
 ```bash
 npx skills add chenxiaochun/cxc-skills --all -y
 ```
 
-只装某一个：
+安装单个：
 
 ```bash
 npx skills add chenxiaochun/cxc-skills -s baoyu-image-gen -y
+npx skills add chenxiaochun/cxc-skills -s uiux-ui-ux-pro-max -y
 npx skills add chenxiaochun/cxc-skills -s merge-to-test -y
 ```
 
-## 原理
+## 集成方式说明
 
-宝玉 skill 通过 `npm run sync:skills` 从 [JimLiu/baoyu-skills](https://github.com/JimLiu/baoyu-skills) 同步到本仓库的 `skills/` 目录。  
-`npx skills add` 只会扫描仓库内文件，因此需要先把上游 skill 合入仓库，才能实现「一条命令、不区分来源」的安装体验。
+本仓库采用 **Bundle Sync（同步合入）**：宝玉、UI/UX Pro Max 等上游 skill 由维护者通过 `npm run sync:skills` 合入 `skills/`，从而满足 `npx skills add` 只能扫描本仓库文件的限制。
 
-## 维护者：更新宝玉 skill
+完整架构、配置字段与维护流程见 **[integration.md](./integration.md)**。
+
+## 维护者速查
 
 ```bash
-npm run sync:skills
+npm run sync:skills   # 从上游同步 + 刷新 marketplace.json
 npm run validate
-git add skills/ .claude-plugin/marketplace.json
-git commit -m "chore: sync bundled skills from baoyu-skills"
 ```
 
-配置见 [skills-catalog.json](../skills-catalog.json)。
+配置：[skills-catalog.json](../skills-catalog.json)

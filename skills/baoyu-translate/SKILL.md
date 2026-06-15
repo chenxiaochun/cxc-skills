@@ -45,9 +45,9 @@ Check EXTEND.md in priority order — the first one found wins:
 
 | Priority | Path | Scope |
 |----------|------|-------|
-| 1 | `.baoyu-skills/baoyu-translate/EXTEND.md` | Project |
-| 2 | `${XDG_CONFIG_HOME:-$HOME/.config}/baoyu-skills/baoyu-translate/EXTEND.md` | XDG |
-| 3 | `$HOME/.baoyu-skills/baoyu-translate/EXTEND.md` | User home |
+| 1 | `.baoyu-../baoyu-translate/EXTEND.md` | Project |
+| 2 | `${XDG_CONFIG_HOME:-$HOME/.config}/baoyu-../baoyu-translate/EXTEND.md` | XDG |
+| 3 | `$HOME/.baoyu-../baoyu-translate/EXTEND.md` | User home |
 
 | Result | Action |
 |--------|--------|

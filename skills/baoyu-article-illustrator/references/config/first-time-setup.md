@@ -103,8 +103,8 @@ options:
 
 | Choice | Path | Scope |
 |--------|------|-------|
-| Project | `.baoyu-skills/baoyu-article-illustrator/EXTEND.md` | Current project |
-| User | `~/.baoyu-skills/baoyu-article-illustrator/EXTEND.md` | All projects |
+| Project | `.baoyu-../baoyu-article-illustrator/EXTEND.md` | Current project |
+| User | `~/.baoyu-../baoyu-article-illustrator/EXTEND.md` | All projects |
 
 ## After Setup
 

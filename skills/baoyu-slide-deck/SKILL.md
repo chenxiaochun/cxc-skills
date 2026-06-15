@@ -241,9 +241,9 @@ Copy this checklist and check off items as you complete them:
 
 | Path | Scope |
 |------|-------|
-| `.baoyu-skills/baoyu-slide-deck/EXTEND.md` | Project |
-| `${XDG_CONFIG_HOME:-$HOME/.config}/baoyu-skills/baoyu-slide-deck/EXTEND.md` | XDG |
-| `$HOME/.baoyu-skills/baoyu-slide-deck/EXTEND.md` | User home |
+| `.baoyu-../baoyu-slide-deck/EXTEND.md` | Project |
+| `${XDG_CONFIG_HOME:-$HOME/.config}/baoyu-../baoyu-slide-deck/EXTEND.md` | XDG |
+| `$HOME/.baoyu-../baoyu-slide-deck/EXTEND.md` | User home |
 
 If found, read, parse, and print a summary (style / audience / language / review / generation batch size). If not, proceed with defaults — first-time setup is not blocking for this skill. Schema: `references/config/preferences-schema.md`.
 

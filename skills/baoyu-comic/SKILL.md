@@ -275,8 +275,8 @@ If EXTEND.md is not found, first-time setup is **blocking** — complete it befo
 
 | Priority | Path | Scope |
 |----------|------|-------|
-| 1 | `.baoyu-skills/baoyu-comic/EXTEND.md` | Project |
-| 2 | `$HOME/.baoyu-skills/baoyu-comic/EXTEND.md` | User home |
+| 1 | `.baoyu-../baoyu-comic/EXTEND.md` | Project |
+| 2 | `$HOME/.baoyu-../baoyu-comic/EXTEND.md` | User home |
 
 | Result | Action |
 |--------|--------|
@@ -339,7 +339,7 @@ Text correction policy:
 
 ## Changing Preferences
 
-EXTEND.md lives at `.baoyu-skills/baoyu-comic/EXTEND.md` (project) or `~/.baoyu-skills/baoyu-comic/EXTEND.md` (user). Three ways to change it:
+EXTEND.md lives at `.baoyu-../baoyu-comic/EXTEND.md` (project) or `~/.baoyu-../baoyu-comic/EXTEND.md` (user). Three ways to change it:
 
 - **Edit directly** — open EXTEND.md and change fields. Full schema: `references/config/preferences-schema.md`.
 - **Reconfigure interactively** — delete EXTEND.md (or ask "reconfigure baoyu-comic preferences" / "重新配置"). The next run re-triggers first-time setup.

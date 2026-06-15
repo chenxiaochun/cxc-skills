@@ -120,10 +120,10 @@ options:
 
 | Choice | Path | Scope |
 |--------|------|-------|
-| Project | `.baoyu-skills/baoyu-infographic/EXTEND.md` | Current project |
-| User | `~/.baoyu-skills/baoyu-infographic/EXTEND.md` | All projects |
+| Project | `.baoyu-../baoyu-infographic/EXTEND.md` | Current project |
+| User | `~/.baoyu-../baoyu-infographic/EXTEND.md` | All projects |
 
-XDG path (`${XDG_CONFIG_HOME:-$HOME/.config}/baoyu-skills/baoyu-infographic/EXTEND.md`) is also recognized at read time but not offered as a save target during first-time setup.
+XDG path (`${XDG_CONFIG_HOME:-$HOME/.config}/baoyu-../baoyu-infographic/EXTEND.md`) is also recognized at read time but not offered as a save target during first-time setup.
 
 ## After Setup
 

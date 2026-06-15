@@ -30,17 +30,17 @@ npx skills add chenxiaochun/cxc-skills --all -y
 
 ```bash
 cp -R docs/skill-template skills/my-skill
-# 编辑 SKILL.md，运行 npm run sync:marketplace
+# 编辑 SKILL.md，登记到 skills-catalog.json，运行 npm run sync:marketplace
 npm run validate
 ```
 
-更新宝玉 skill：
+更新宝玉 skill：`npm run sync:skills`
 
-```bash
-npm run sync:skills
-```
+文档：
 
-详见 [docs/install-skills.md](./docs/install-skills.md)。
+- [docs/integration.md](./docs/integration.md) — **集成方式（必读）**
+- [docs/install-skills.md](./docs/install-skills.md) — 安装说明
+- [docs/creating-skills.md](./docs/creating-skills.md) — 自有 skill 编写
 
 ## License
 

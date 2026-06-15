@@ -15,7 +15,7 @@ ${BUN_X} <baoyu-image-gen-base>/scripts/main.ts \
   [--ref <ABSOLUTE_file>]...
 ```
 
-Resolve `<baoyu-image-gen-base>` the same way you resolve any sibling skill — through your runtime's skill registry (`Skill` tool, plugin marketplace, or `$HOME/.baoyu-skills/baoyu-image-gen/`).
+Resolve `<baoyu-image-gen-base>` the same way you resolve any sibling skill — through your runtime's skill registry (`Skill` tool, plugin marketplace, or `$HOME/.baoyu-../baoyu-image-gen/`).
 
 ## Fallback: spawn the wrapper directly
 

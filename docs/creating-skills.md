@@ -1,6 +1,6 @@
 # Creating New Skills
 
-本仓库采用 **单插件 + 多 skill 目录** 的结构。
+编写 **自有 skill**。宝玉等第三方 skill 通过 [integration.md](./integration.md) 中的同步合入方式集成，不在此文档维护。
 
 ## 命名规范
 
@@ -9,6 +9,7 @@
 | 目录名 | 与 `SKILL.md` 中 `name` 字段完全一致 |
 | `name` | 最多 64 字符，仅小写字母、数字、连字符 |
 | `description` | 最多 1024 字符，第三人称，包含「做什么 + 何时使用」 |
+| 前缀 | **不要** 使用 `baoyu-`（预留给上游同步 skill） |
 
 ## 快速开始
 
@@ -17,8 +18,11 @@
 cp -R docs/skill-template skills/my-skill
 
 # 2. 编辑 SKILL.md
-# 3. 注册到 marketplace
-# 4. 校验
+
+# 3. 登记到 skills-catalog.json（sources[cxc].skills）
+
+# 4. 刷新 marketplace 并校验
+npm run sync:marketplace
 npm run validate
 ```
 
@@ -42,17 +46,14 @@ skills/my-skill/
 └── scripts/              # 可选：可执行脚本
 ```
 
-## 注册 Skill
+## 注册到插件市场
 
-编辑 `.claude-plugin/marketplace.json`，在 `plugins[0].skills` 数组中添加路径：
+**不要手改** `.claude-plugin/marketplace.json` 的 `skills` 数组。
 
-```json
-"skills": [
-  "./skills/my-skill"
-]
-```
+1. 在 [skills-catalog.json](../skills-catalog.json) 的 `sources[cxc].skills` 中加入 skill 名
+2. 运行 `npm run sync:marketplace` 自动生成 marketplace 条目
 
-同时更新 `metadata.version`（semver）。
+发布时手动 bump `marketplace.json` 的 `metadata.version`。
 
 ## 编写 Description
 
@@ -74,8 +75,6 @@ description: I can help you generate weekly reports
 
 ## 用户扩展（EXTEND.md，可选）
 
-如需支持项目级/用户级配置，可在 skill 中约定 EXTEND.md 加载顺序：
-
 | 优先级 | 路径 | 作用域 |
 |--------|------|--------|
 | 1 | `.cxc-skills/<skill-name>/EXTEND.md` | 项目 |
@@ -84,10 +83,13 @@ description: I can help you generate weekly reports
 ## 发布前检查
 
 ```bash
+npm run sync:marketplace
 npm run validate
 npm run hooks:install   # 可选：启用 pre-push 校验
 ```
 
-## 参考
+## 相关文档
 
+- [Skill 集成方式](./integration.md) — 自有 + 第三方 skill 的整体集成模型
+- [安装 Skills](./install-skills.md) — 用户安装说明
 - [Agent Skills 最佳实践](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices)

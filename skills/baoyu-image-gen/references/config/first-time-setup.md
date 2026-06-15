@@ -167,8 +167,8 @@ options:
 
 | Choice | Path | Scope |
 |--------|------|-------|
-| Project | `.baoyu-skills/baoyu-image-gen/EXTEND.md` | Current project |
-| User | `$HOME/.baoyu-skills/baoyu-image-gen/EXTEND.md` | All projects |
+| Project | `.baoyu-../baoyu-image-gen/EXTEND.md` | Current project |
+| User | `$HOME/.baoyu-../baoyu-image-gen/EXTEND.md` | All projects |
 
 ### EXTEND.md Template
 

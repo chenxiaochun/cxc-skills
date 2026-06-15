@@ -40,23 +40,23 @@ Check EXTEND.md existence (priority order):
 
 ```bash
 # macOS, Linux, WSL, Git Bash
-test -f .baoyu-skills/baoyu-comic/EXTEND.md && echo "project"
-test -f "${XDG_CONFIG_HOME:-$HOME/.config}/baoyu-skills/baoyu-comic/EXTEND.md" && echo "xdg"
-test -f "$HOME/.baoyu-skills/baoyu-comic/EXTEND.md" && echo "user"
+test -f .baoyu-../baoyu-comic/EXTEND.md && echo "project"
+test -f "${XDG_CONFIG_HOME:-$HOME/.config}/baoyu-../baoyu-comic/EXTEND.md" && echo "xdg"
+test -f "$HOME/.baoyu-../baoyu-comic/EXTEND.md" && echo "user"
 ```
 
 ```powershell
 # PowerShell (Windows)
-if (Test-Path .baoyu-skills/baoyu-comic/EXTEND.md) { "project" }
+if (Test-Path .baoyu-../baoyu-comic/EXTEND.md) { "project" }
 $xdg = if ($env:XDG_CONFIG_HOME) { $env:XDG_CONFIG_HOME } else { "$HOME/.config" }
-if (Test-Path "$xdg/baoyu-skills/baoyu-comic/EXTEND.md") { "xdg" }
-if (Test-Path "$HOME/.baoyu-skills/baoyu-comic/EXTEND.md") { "user" }
+if (Test-Path "$xdg/baoyu-../baoyu-comic/EXTEND.md") { "xdg" }
+if (Test-Path "$HOME/.baoyu-../baoyu-comic/EXTEND.md") { "user" }
 ```
 
 | Path | Location |
 |------|----------|
-| `.baoyu-skills/baoyu-comic/EXTEND.md` | Project directory |
-| `$HOME/.baoyu-skills/baoyu-comic/EXTEND.md` | User home |
+| `.baoyu-../baoyu-comic/EXTEND.md` | Project directory |
+| `$HOME/.baoyu-../baoyu-comic/EXTEND.md` | User home |
 
 **When EXTEND.md Found** → Read, parse, **output summary to user**:
 

@@ -1,6 +1,6 @@
 # EXTEND.md Schema
 
-Structure for user preferences in `.baoyu-skills/baoyu-slide-deck/EXTEND.md`.
+Structure for user preferences in `.baoyu-../baoyu-slide-deck/EXTEND.md`.
 
 ## Full Schema
 
@@ -113,8 +113,8 @@ custom_styles:
 
 Priority order (first found wins):
 
-1. `.baoyu-skills/baoyu-slide-deck/EXTEND.md` (project)
-2. `$HOME/.baoyu-skills/baoyu-slide-deck/EXTEND.md` (user)
+1. `.baoyu-../baoyu-slide-deck/EXTEND.md` (project)
+2. `$HOME/.baoyu-../baoyu-slide-deck/EXTEND.md` (user)
 
 ## First-Time Setup
 

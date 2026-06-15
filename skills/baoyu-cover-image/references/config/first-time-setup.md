@@ -159,8 +159,8 @@ options:
 
 | Choice | Path | Scope |
 |--------|------|-------|
-| Project | `.baoyu-skills/baoyu-cover-image/EXTEND.md` | Current project |
-| User | `~/.baoyu-skills/baoyu-cover-image/EXTEND.md` | All projects |
+| Project | `.baoyu-../baoyu-cover-image/EXTEND.md` | Current project |
+| User | `~/.baoyu-../baoyu-cover-image/EXTEND.md` | All projects |
 
 ## After Setup
 

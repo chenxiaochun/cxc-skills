@@ -2,32 +2,30 @@
 
 Personal Agent Skills marketplace. Version: **0.4.0**.
 
+**Integration model**: [docs/integration.md](docs/integration.md) — bundle sync from upstream into `skills/` for unified `npx skills add`.
+
 ## Architecture
 
 | Path | Purpose |
 |------|---------|
-| `skills/` | All installable skills (local + bundled baoyu-*) |
-| `skills-catalog.json` | Defines owned skills and upstream sync sources |
-| `.claude-plugin/marketplace.json` | Plugin registry for `npx skills add` |
-| `scripts/sync-bundled-skills.mjs` | Pull upstream skills into `skills/` |
-| `scripts/sync-marketplace.mjs` | Regenerate marketplace.json from `skills/` |
+| `skills/` | All installable skills (owned + bundled `baoyu-*`) |
+| `skills-catalog.json` | Owned skill list + upstream sync sources |
+| `.claude-plugin/marketplace.json` | Generated plugin registry |
+| `scripts/sync-bundled-skills.mjs` | Pull upstream into `skills/` |
+| `scripts/sync-marketplace.mjs` | Regenerate marketplace from `skills/` |
 
-Install for end users:
+## End users
 
 ```bash
 npx skills add chenxiaochun/cxc-skills
 ```
 
-## Adding a Local Skill
+## Maintainers
 
-1. Copy `docs/skill-template` → `skills/<name>`
-2. Add name to `skills-catalog.json` → `sources[cxc].skills`
-3. Run `npm run sync:marketplace && npm run validate`
+| Task | Command |
+|------|---------|
+| Sync baoyu skills | `npm run sync:skills` |
+| Add owned skill | Edit catalog → `npm run sync:marketplace` → `npm run validate` |
+| Validate | `npm run validate` |
 
-## Syncing Baoyu Skills
-
-```bash
-npm run sync:skills
-```
-
-Copies from `JimLiu/baoyu-skills` into `skills/baoyu-*`.
+Do not hand-edit `marketplace.json` skills array. Do not edit `skills/baoyu-*` (overwritten on sync).

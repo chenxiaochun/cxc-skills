@@ -123,9 +123,9 @@ Check EXTEND.md in priority order — the first one found wins:
 
 | Priority | Path | Scope |
 |----------|------|-------|
-| 1 | `.baoyu-skills/baoyu-article-illustrator/EXTEND.md` | Project |
-| 2 | `${XDG_CONFIG_HOME:-$HOME/.config}/baoyu-skills/baoyu-article-illustrator/EXTEND.md` | XDG |
-| 3 | `$HOME/.baoyu-skills/baoyu-article-illustrator/EXTEND.md` | User home |
+| 1 | `.baoyu-../baoyu-article-illustrator/EXTEND.md` | Project |
+| 2 | `${XDG_CONFIG_HOME:-$HOME/.config}/baoyu-../baoyu-article-illustrator/EXTEND.md` | XDG |
+| 3 | `$HOME/.baoyu-../baoyu-article-illustrator/EXTEND.md` | User home |
 
 | Result | Action |
 |--------|--------|

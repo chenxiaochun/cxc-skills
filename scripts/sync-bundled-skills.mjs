@@ -9,6 +9,7 @@ import { loadCatalog } from "./lib/catalog.mjs";
 
 const REPO_ROOT = path.resolve(import.meta.dirname, "..");
 const SKILLS_DIR = path.join(REPO_ROOT, "skills");
+const TEXT_FILE_PATTERN = /\.(md|mdx|txt|py|sh|cjs|mjs|js|ts|json|csv|html|css)$/i;
 
 async function main() {
   const catalog = await loadCatalog();
@@ -37,6 +38,17 @@ function getLocalSkillNames(catalog) {
   return names;
 }
 
+function resolveDestName(source, upstreamName) {
+  const prefix = source.destPrefix ?? "";
+  if (!prefix) {
+    return upstreamName;
+  }
+  if (upstreamName.startsWith(prefix)) {
+    return upstreamName;
+  }
+  return `${prefix}${upstreamName}`;
+}
+
 async function syncRemoteSource(source, localSkills) {
   const tempDir = await fs.mkdtemp(path.join(os.tmpdir(), "cxc-skills-sync-"));
   const repoUrl = `https://github.com/${source.repo}.git`;
@@ -63,27 +75,37 @@ async function syncRemoteSource(source, localSkills) {
 
   const prefix = source.bundlePrefix ?? "";
   const installed = new Set();
+  const nameMap = new Map();
 
-  for (const skillName of selected.sort()) {
-    if (localSkills.has(skillName)) {
-      console.warn(`warn: skip ${skillName}, reserved for local skill`);
+  for (const upstreamName of selected.sort()) {
+    const destName = resolveDestName(source, upstreamName);
+    nameMap.set(upstreamName, destName);
+
+    if (localSkills.has(destName)) {
+      console.warn(`warn: skip ${destName}, reserved for local skill`);
       continue;
     }
 
-    const from = path.join(remoteSkillsRoot, skillName);
-    const to = path.join(SKILLS_DIR, skillName);
+    const from = path.join(remoteSkillsRoot, upstreamName);
+    const to = path.join(SKILLS_DIR, destName);
 
     try {
       await fs.access(path.join(from, "SKILL.md"));
     } catch {
-      console.warn(`warn: skip ${skillName}, missing SKILL.md`);
+      console.warn(`warn: skip ${upstreamName}, missing SKILL.md`);
       continue;
     }
 
     await fs.rm(to, { recursive: true, force: true });
     await copyDir(from, to);
-    installed.add(skillName);
-    console.log(`  + ${skillName}`);
+    await rewriteSkillFrontmatter(to, destName);
+    installed.add(destName);
+    console.log(`  + ${destName}`);
+  }
+
+  for (const destName of installed) {
+    const skillDir = path.join(SKILLS_DIR, destName);
+    await applyPathRewrites(skillDir, source, nameMap);
   }
 
   if (prefix) {
@@ -100,6 +122,95 @@ async function syncRemoteSource(source, localSkills) {
   }
 
   await fs.rm(tempDir, { recursive: true, force: true });
+}
+
+async function rewriteSkillFrontmatter(skillDir, destName) {
+  const skillPath = path.join(skillDir, "SKILL.md");
+  let content = await fs.readFile(skillPath, "utf8");
+  const match = content.match(/^---\n([\s\S]*?)\n---/);
+  if (!match) {
+    return;
+  }
+
+  const lines = match[1].split("\n");
+  let replaced = false;
+  const nextLines = lines.map((line) => {
+    if (!line.startsWith("name:")) {
+      return line;
+    }
+    replaced = true;
+    return `name: ${destName}`;
+  });
+
+  if (!replaced) {
+    nextLines.unshift(`name: ${destName}`);
+  }
+
+  content = content.replace(match[0], `---\n${nextLines.join("\n")}\n---`);
+  await fs.writeFile(skillPath, content);
+}
+
+async function applyPathRewrites(skillDir, source, nameMap) {
+  const replacements = buildPathReplacements(source, nameMap);
+  if (replacements.length === 0) {
+    return;
+  }
+
+  await walkFiles(skillDir, async (filePath) => {
+    if (!TEXT_FILE_PATTERN.test(filePath)) {
+      return;
+    }
+
+    let content = await fs.readFile(filePath, "utf8");
+    let changed = false;
+
+    for (const [from, to] of replacements) {
+      if (!content.includes(from)) {
+        continue;
+      }
+      content = content.split(from).join(to);
+      changed = true;
+    }
+
+    if (changed) {
+      await fs.writeFile(filePath, content);
+    }
+  });
+}
+
+function buildPathReplacements(source, nameMap) {
+  const replacements = [];
+
+  const mainDest = nameMap.get("ui-ux-pro-max");
+  if (mainDest) {
+    replacements.push([`skills/ui-ux-pro-max/`, `{baseDir}/`]);
+  }
+
+  for (const [upstreamName, destName] of nameMap.entries()) {
+    replacements.push([`.claude/skills/${upstreamName}/`, `../${destName}/`]);
+    replacements.push([`skills/${upstreamName}/`, `../${destName}/`]);
+    replacements.push([`~/.claude/skills/${upstreamName}/`, `../${destName}/`]);
+  }
+
+  if (source.pathRewrites) {
+    for (const rule of source.pathRewrites) {
+      replacements.push([rule.from, rule.to]);
+    }
+  }
+
+  return replacements;
+}
+
+async function walkFiles(dir, visitor) {
+  const entries = await fs.readdir(dir, { withFileTypes: true });
+  for (const entry of entries) {
+    const fullPath = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      await walkFiles(fullPath, visitor);
+    } else if (entry.isFile()) {
+      await visitor(fullPath);
+    }
+  }
 }
 
 async function copyDir(from, to) {

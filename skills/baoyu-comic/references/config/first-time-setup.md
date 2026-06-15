@@ -117,8 +117,8 @@ options:
 
 | Choice | Path | Scope |
 |--------|------|-------|
-| Project | `.baoyu-skills/baoyu-comic/EXTEND.md` | Current project |
-| User | `~/.baoyu-skills/baoyu-comic/EXTEND.md` | All projects |
+| Project | `.baoyu-../baoyu-comic/EXTEND.md` | Current project |
+| User | `~/.baoyu-../baoyu-comic/EXTEND.md` | All projects |
 
 ## After Setup
 

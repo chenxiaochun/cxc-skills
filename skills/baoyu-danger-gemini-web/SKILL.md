@@ -66,9 +66,9 @@ Check EXTEND.md in priority order — the first one found wins:
 
 | Priority | Path | Scope |
 |----------|------|-------|
-| 1 | `.baoyu-skills/baoyu-danger-gemini-web/EXTEND.md` | Project |
-| 2 | `${XDG_CONFIG_HOME:-$HOME/.config}/baoyu-skills/baoyu-danger-gemini-web/EXTEND.md` | XDG |
-| 3 | `$HOME/.baoyu-skills/baoyu-danger-gemini-web/EXTEND.md` | User home |
+| 1 | `.baoyu-../baoyu-danger-gemini-web/EXTEND.md` | Project |
+| 2 | `${XDG_CONFIG_HOME:-$HOME/.config}/baoyu-../baoyu-danger-gemini-web/EXTEND.md` | XDG |
+| 3 | `$HOME/.baoyu-../baoyu-danger-gemini-web/EXTEND.md` | User home |
 
 If none found, use defaults.
 

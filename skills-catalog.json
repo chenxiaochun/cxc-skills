@@ -14,6 +14,16 @@
       "skillsPath": "skills",
       "include": "*",
       "bundlePrefix": "baoyu-"
+    },
+    {
+      "id": "uiux",
+      "label": "UI/UX Pro Max",
+      "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "branch": "main",
+      "skillsPath": ".claude/skills",
+      "include": "*",
+      "destPrefix": "uiux-",
+      "bundlePrefix": "uiux-"
     }
   ]
 }

@@ -5,7 +5,7 @@
   },
   "metadata": {
     "description": "Personal Agent Skills collection",
-    "version": "0.4.0"
+    "version": "0.5.0"
   },
   "plugins": [
     {
@@ -35,7 +35,14 @@
         "./skills/baoyu-wechat-summary",
         "./skills/baoyu-xhs-images",
         "./skills/baoyu-youtube-transcript",
-        "./skills/merge-to-test"
+        "./skills/merge-to-test",
+        "./skills/uiux-banner-design",
+        "./skills/uiux-brand",
+        "./skills/uiux-design",
+        "./skills/uiux-design-system",
+        "./skills/uiux-slides",
+        "./skills/uiux-ui-styling",
+        "./skills/uiux-ui-ux-pro-max"
       ]
     }
   ]

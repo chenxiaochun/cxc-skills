@@ -41,9 +41,9 @@ Check EXTEND.md in priority order — the first one found wins:
 
 | Priority | Path | Scope |
 |----------|------|-------|
-| 1 | `.baoyu-skills/baoyu-url-to-markdown/EXTEND.md` | Project |
-| 2 | `${XDG_CONFIG_HOME:-$HOME/.config}/baoyu-skills/baoyu-url-to-markdown/EXTEND.md` | XDG |
-| 3 | `$HOME/.baoyu-skills/baoyu-url-to-markdown/EXTEND.md` | User home |
+| 1 | `.baoyu-../baoyu-url-to-markdown/EXTEND.md` | Project |
+| 2 | `${XDG_CONFIG_HOME:-$HOME/.config}/baoyu-../baoyu-url-to-markdown/EXTEND.md` | XDG |
+| 3 | `$HOME/.baoyu-../baoyu-url-to-markdown/EXTEND.md` | User home |
 
 | Result | Action |
 |--------|--------|

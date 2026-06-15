@@ -84,8 +84,8 @@ options:
 
 | Choice | Path | Scope |
 |--------|------|-------|
-| User | `~/.baoyu-skills/baoyu-url-to-markdown/EXTEND.md` | All projects |
-| Project | `.baoyu-skills/baoyu-url-to-markdown/EXTEND.md` | Current project |
+| User | `~/.baoyu-../baoyu-url-to-markdown/EXTEND.md` | All projects |
+| Project | `.baoyu-../baoyu-url-to-markdown/EXTEND.md` | Current project |
 
 ## After Setup
 

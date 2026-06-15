@@ -53,9 +53,9 @@ Check EXTEND.md in priority order — the first one found wins:
 
 | Priority | Path | Scope |
 |----------|------|-------|
-| 1 | `.baoyu-skills/baoyu-wechat-summary/EXTEND.md` (relative to project root) | Project |
-| 2 | `${XDG_CONFIG_HOME:-$HOME/.config}/baoyu-skills/baoyu-wechat-summary/EXTEND.md` | XDG |
-| 3 | `$HOME/.baoyu-skills/baoyu-wechat-summary/EXTEND.md` | User home |
+| 1 | `.baoyu-../baoyu-wechat-summary/EXTEND.md` (relative to project root) | Project |
+| 2 | `${XDG_CONFIG_HOME:-$HOME/.config}/baoyu-../baoyu-wechat-summary/EXTEND.md` | XDG |
+| 3 | `$HOME/.baoyu-../baoyu-wechat-summary/EXTEND.md` | User home |
 
 | Result | Action |
 |--------|--------|

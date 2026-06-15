@@ -85,8 +85,8 @@ options:
 
 | Choice | Path | Scope |
 |--------|------|-------|
-| Project | `.baoyu-skills/baoyu-xhs-images/EXTEND.md` | Current project |
-| User | `~/.baoyu-skills/baoyu-xhs-images/EXTEND.md` | All projects |
+| Project | `.baoyu-../baoyu-xhs-images/EXTEND.md` | Current project |
+| User | `~/.baoyu-../baoyu-xhs-images/EXTEND.md` | All projects |
 
 ## After Setup
 

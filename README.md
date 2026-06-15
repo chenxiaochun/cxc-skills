@@ -26,7 +26,7 @@ No need to distinguish local vs baoyu skills — all appear in one list.
 
 Plus 21 **baoyu-*** skills synced from [JimLiu/baoyu-skills](https://github.com/JimLiu/baoyu-skills).
 
-See [docs/install-skills.md](./docs/install-skills.md).
+See [docs/integration.md](./docs/integration.md) for the integration model, [docs/install-skills.md](./docs/install-skills.md) for install details.
 
 ## License
 

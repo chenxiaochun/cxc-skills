@@ -45,9 +45,9 @@ Check these paths in order; first hit wins:
 
 | Path | Scope |
 |------|-------|
-| `.baoyu-skills/baoyu-post-to-wechat/EXTEND.md` | Project |
-| `${XDG_CONFIG_HOME:-$HOME/.config}/baoyu-skills/baoyu-post-to-wechat/EXTEND.md` | XDG |
-| `$HOME/.baoyu-skills/baoyu-post-to-wechat/EXTEND.md` | User home |
+| `.baoyu-../baoyu-post-to-wechat/EXTEND.md` | Project |
+| `${XDG_CONFIG_HOME:-$HOME/.config}/baoyu-../baoyu-post-to-wechat/EXTEND.md` | XDG |
+| `$HOME/.baoyu-../baoyu-post-to-wechat/EXTEND.md` | User home |
 
 Found → read, parse, apply. Not found → run first-time setup (`references/config/first-time-setup.md`) before anything else.
 
