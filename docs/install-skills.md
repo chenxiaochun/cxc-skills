@@ -2,11 +2,34 @@
 
 本仓库**只托管自有 skill**（`skills/`）。第三方 skill（如宝玉 baoyu-skills）通过 **安装时实时从上游仓库拉取**，不使用 git submodule。
 
-## 列出所有可选 Skill
+## 为什么 `npx skills add chenxiaochun/cxc-skills` 看不到宝玉 skill？
+
+官方 `skills` CLI 在 `add` 时只会 **clone 仓库并扫描其中的 `SKILL.md` 文件**，不会读取 `skills-catalog.json`，也不会去别的仓库拉列表。
+
+因此：
+
+| 命令 | 能看到什么 |
+|------|-----------|
+| `npx skills add chenxiaochun/cxc-skills` | 仅本仓库 skill（`merge-to-test`） |
+| `npx github:chenxiaochun/cxc-skills list` | 自有 + 宝玉（实时读 GitHub） |
+| `npx skills add JimLiu/baoyu-skills` | 仅宝玉 skill |
+
+## 推荐安装方式
 
 ```bash
+# 列出全部
+npx github:chenxiaochun/cxc-skills list
+# 或克隆后
 npm run skills:list
+
+# 交互式安装
+npx github:chenxiaochun/cxc-skills
+
+# 指定安装
+npx github:chenxiaochun/cxc-skills install -- baoyu-image-gen merge-to-test
 ```
+
+## 列出所有可选 Skill（克隆仓库后）
 
 会合并显示：
 

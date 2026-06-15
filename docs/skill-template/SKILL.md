@@ -8,7 +8,7 @@ description: Template only — copy this directory to create a new skill. Do not
 Copy this directory when creating a new skill:
 
 ```bash
-cp -R skills/_template skills/your-skill-name
+cp -R docs/skill-template skills/your-skill-name
 ```
 
 Then:

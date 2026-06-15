@@ -16,7 +16,7 @@ Third-party skills (e.g. baoyu-skills) are **not vendored**. Install them from t
 
 ## Adding a Local Skill
 
-1. Copy `skills/_template` → `skills/<name>`
+1. Copy `docs/skill-template` → `skills/<name>`
 2. Edit `SKILL.md` frontmatter and body
 3. Register `./skills/<name>` in `.claude-plugin/marketplace.json`
 4. Run `npm run validate`

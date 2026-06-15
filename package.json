@@ -2,6 +2,9 @@
   "name": "cxc-skills",
   "private": true,
   "type": "module",
+  "bin": {
+    "cxc-skills": "./bin/cxc-skills.mjs"
+  },
   "scripts": {
     "validate": "node ./scripts/validate-skills.mjs",
     "skills:list": "node ./scripts/list-skills.mjs",

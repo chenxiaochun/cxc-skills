@@ -14,7 +14,7 @@
 
 ```bash
 # 1. 从模板复制
-cp -R skills/_template skills/my-skill
+cp -R docs/skill-template skills/my-skill
 
 # 2. 编辑 SKILL.md
 # 3. 注册到 marketplace

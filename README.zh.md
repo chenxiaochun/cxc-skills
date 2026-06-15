@@ -26,26 +26,39 @@ npm run skills:list
 
 ## 安装
 
-### 交互式
+> **注意**：`npx skills add chenxiaochun/cxc-skills` 只会列出本仓库内的 skill（目前只有 `merge-to-test`），**不会**显示宝玉 skill。宝玉 skill 需用下面的统一入口安装。
+
+### 推荐：统一入口（自有 + 宝玉）
 
 ```bash
+# 列出全部（宝玉 skill 实时从 GitHub 读取）
+npx github:chenxiaochun/cxc-skills list
+
+# 交互式安装
+npx github:chenxiaochun/cxc-skills
+
+# 直接安装
+npx github:chenxiaochun/cxc-skills install -- baoyu-image-gen merge-to-test
+```
+
+克隆仓库后也可用：
+
+```bash
+npm run skills:list
 npm run skills:install
 ```
 
-### 指定 skill 名称
+### 仅安装本仓库 skill
 
 ```bash
-# 自有 skill → 从 chenxiaochun/cxc-skills 安装
-npm run skills:install -- merge-to-test
-
-# 宝玉 skill → 从 JimLiu/baoyu-skills 安装
-npm run skills:install -- baoyu-image-gen
-
-# 全局 + 指定 Cursor
-npm run skills:install -- -g -a cursor baoyu-xhs-images
+npx skills add chenxiaochun/cxc-skills -s merge-to-test -y
 ```
 
-详见 [docs/install-skills.md](./docs/install-skills.md)。
+### 仅安装宝玉 skill（直接从上游）
+
+```bash
+npx skills add JimLiu/baoyu-skills -s baoyu-image-gen -y
+```
 
 ## 自有 Skills
 
@@ -56,7 +69,7 @@ npm run skills:install -- -g -a cursor baoyu-xhs-images
 ## 开发
 
 ```bash
-cp -R skills/_template skills/my-skill
+cp -R docs/skill-template skills/my-skill
 # 编辑 SKILL.md，注册到 .claude-plugin/marketplace.json
 npm run validate
 ```

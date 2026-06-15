@@ -23,15 +23,26 @@ Shows local skills plus baoyu-skills fetched live from GitHub.
 
 ## Install
 
+> **Note:** `npx skills add chenxiaochun/cxc-skills` only discovers skills inside this repo (`merge-to-test`). Baoyu skills are **not** included. Use the unified entry below.
+
+### Recommended (local + baoyu)
+
 ```bash
-# Interactive
-npm run skills:install
+npx github:chenxiaochun/cxc-skills list
+npx github:chenxiaochun/cxc-skills
+npx github:chenxiaochun/cxc-skills install -- baoyu-image-gen merge-to-test
+```
 
-# Install from this repo
-npm run skills:install -- merge-to-test
+### Local skills only
 
-# Install from baoyu-skills upstream
-npm run skills:install -- baoyu-image-gen
+```bash
+npx skills add chenxiaochun/cxc-skills -s merge-to-test -y
+```
+
+### Baoyu skills only (upstream)
+
+```bash
+npx skills add JimLiu/baoyu-skills -s baoyu-image-gen -y
 ```
 
 See [docs/install-skills.md](./docs/install-skills.md).
