@@ -1,0 +1,9 @@
+{
+  "name": "cxc-skills",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "validate": "node ./scripts/validate-skills.mjs",
+    "hooks:install": "node ./scripts/install-git-hooks.mjs"
+  }
+}

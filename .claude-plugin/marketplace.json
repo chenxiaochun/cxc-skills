@@ -1,0 +1,21 @@
+{
+  "name": "cxc-skills",
+  "owner": {
+    "name": "chenxiaochun"
+  },
+  "metadata": {
+    "description": "Personal Agent Skills collection",
+    "version": "0.2.0"
+  },
+  "plugins": [
+    {
+      "name": "cxc-skills",
+      "description": "Custom Agent Skills for daily workflows",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/merge-to-test"
+      ]
+    }
+  ]
+}

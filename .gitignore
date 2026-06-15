@@ -1,0 +1,26 @@
+# Dependencies
+node_modules/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# OS / IDE
+.DS_Store
+.idea/
+*.iml
+
+# Skill runtime outputs & user extensions
+.cxc-skills/
+outputs/
+.release-artifacts/
+.worktrees/
+
+# Build artifacts
+dist/
+coverage/
